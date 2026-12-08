@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+
+/* ---------- ABOUT PAGE ---------- */
+
+/* the big title: your main CSS already gives it the fire effect */
+body > h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+.about {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ----- owner and director: text on the left, photo on the right ----- */
+
+.owner,
+.director {
+  display: grid;
+  grid-template-columns: 1fr 260px;   /* text | photo */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.owner {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);   /* only the first section has a top line */
+}
+
+.owner-text,
+.director-text {
+  padding: 32px 32px 32px 0;
+  border-right: 2px solid #ff6a00;    /* the thin vertical line */
+}
+
+.owner-name,
+.director-name {
+  color: #ff8a1f;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.owner-details,
+.director-details {
+  color: white;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.owner-photo,
+.director-photo {
+  padding: 32px 0 32px 32px;
+}
+
+.owner-photo img,
+.director-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+/* ----- manager: reverse, photo on the left, text on the right ----- */
+
+.manager {
+  display: grid;
+  grid-template-columns: 260px 1fr;   /* photo | text */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.manager-photo {
+  order: -1;                          /* moves the photo to the first column */
+  padding: 32px 32px 32px 0;
+}
+
+.manager-photo img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.manager-text {
+  padding: 32px 0 32px 32px;
+  border-left: 2px solid #ff6a00;
+}
+
+.manager-name {
+  color: #ff8a1f;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.manager-details {
+  color: white;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* ----- three overlapping photos ----- */
+
+.collage {
+  position: relative;
+  height: 420px;
+  margin-top: 48px;
+}
+
+.collage img {
+  position: absolute;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.pic1 { left: 0;   top: 40px;  width: 55%; height: 260px; }
+.pic2 { left: 38%; top: 210px; width: 28%; height: 180px; z-index: 2; }
+.pic3 { right: 0;  top: 0;     width: 50%; height: 300px; }
+
+/* ----- phones ----- */
+
+@media (max-width: 700px) {
+  body > h1 {
+    font-size: 2rem;
+  }
+
+   .owner,
+  .director,
+  .manager {
+    grid-template-columns: 1fr;       /* one column: text, then photo */
+  }
+
+  .owner-text,
+  .director-text {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 2px solid #ff6a00;
+  }
+
+  .owner-photo,
+  .director-photo {
+    padding-left: 0;
+  }
+
+  .manager-photo {
+    order: 0;                         /* back to normal: text first, then photo */
+    padding-right: 0;
+  }
+
+  .manager-text {
+    padding-left: 0;
+    border-left: none;
+    border-bottom: 2px solid #ff6a00;
+  }
+
+  .collage {
+    height: auto;
+    display: grid;
+    gap: 16px;
+  }
+
+  .collage img {
+    position: static;
+    width: 100%;
+    height: 220px;
+  }
+}

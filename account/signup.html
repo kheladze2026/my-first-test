@@ -18,11 +18,11 @@
 
     <nav class="links">
       <ul>
-        <li><a href="../index.html#About">About</a></li>
-        <li><a href="../index.html#Community">Community</a></li>
-        <li><a href="../index.html#Blog">Blog</a></li>
-        <li><a href="../index.html#Contact">Contact</a></li>
-        <li><a href="#login" class="open-button">Sign In</a></li>
+        <li><a href="../index.html">Game gallery</a></li>
+        <li><a href="../about/about.html">About</a></li>
+        <li><a href="../community/community.html">Community</a></li>
+        <li><a href="../contact/contact.html">Contact</a></li>
+        <li><a href="./signup.html" class="open-button">Sign In</a></li>
       </ul>
     </nav>
   </header>
@@ -38,12 +38,12 @@
       <form>
         <div class="field">
           <label for="login-username">Username</label>
-          <input type="text" id="login-username" name="username" placeholder="Username" autocomplete="username" required>
+          <input type="text" id="login-username" name="username" placeholder="Username" minlength="2" maxlength="22" pattern="[A-Za-z]+" autocomplete="username" required>
         </div>
 
         <div class="field">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password" required>
+          <input type="password" id="login-password" name="password" placeholder="Password" minlength="8" maxlength="22" autocomplete="current-password" required>
         </div>
 
         <div class="options">
@@ -60,7 +60,7 @@
       <div class="divider">OR</div>
 
       <div class="social">
-        <button type="button" aria-label="Continue with Google">G</button>
+        <button type="button" aria-label="Continue with Facebook">G</button>
         <button type="button" aria-label="Continue with Facebook">F</button>
       </div>
 
@@ -163,27 +163,29 @@
 
             <div class="field">
               <label for="fullname">Full name</label>
-              <input type="text" id="fullname" name="fullname" placeholder="Full name" autocomplete="name" required>
+              <input type="text" id="fullname" name="fullname" placeholder="Full name" minlength="2" maxlength="22" pattern="[A-Za-z]+" autocomplete="name" required>
             </div>
 
             <div class="field">
               <label for="signup-username">Username</label>
-              <input type="text" id="signup-username" name="username" placeholder="Username" autocomplete="username" required>
+              <input type="text" id="signup-username" name="username" placeholder="Username" minlength="2" maxlength="22" pattern="[A-Za-z]+" autocomplete="username" required>
             </div>
 
             <div class="field">
               <label for="signup-password">Password</label>
-              <input type="password" id="signup-password" name="password" placeholder="Password" autocomplete="new-password" required>
+              <input type="password" id="signup-password" name="password" placeholder="Password" minlength="8" maxlength="22" autocomplete="new-password" required>
             </div>
 
             <div class="field">
               <label for="confirm-password">Confirm password</label>
-              <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password" required>
+              <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm password" minlength="8" maxlength="22" required>
             </div>
 
             <div class="field full">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="Email" autocomplete="email" required>
+              <input type="email" id="email" name="email" placeholder="Email" autocomplete="email"
+              pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+              title="Enter a valid email address, e.g. example@gmail.com" required>
             </div>
 
             <div class="field">

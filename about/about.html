@@ -19,11 +19,10 @@
 
     <nav class="links">
       <ul>
-
-        <li><a href="about.html">About</a></li>
-        <li><a href="../index.html#Community">Community</a></li>
-        <li><a href="../index.html#Blog">Blog</a></li>
-        <li><a href="../index.html#Contact">Contact</a></li>
+        <li><a href="../index.html">Game Gallery</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="../community/community.html">Community</a></li>
+        <li><a href="../contact/contact.html">Contact</a></li>
         <li><a href="../account/signup.html" class="open-button">Sign In</a></li>
       </ul>
     </nav>
@@ -35,8 +34,16 @@
 
     <section class="owner">
       <div class="owner-text">
-        <p class="owner-name">Owner name</p>
-        <p class="owner-details">Write the details about the owner here. Who he is, why he made this site, and what he loves to play.</p>
+        <p class="owner-name">Owner John</p>
+        <p class="owner-details">Hello! My name is John, and I am the founder of CriticGame.
+         I was born on March 15, 1998, in London, England. Ever since I was a child, I have been fascinated by technology, computers, and video games. 
+         While other children spent their free time playing outside, I often found myself exploring new games and discovering how they worked.
+        Today, CriticGame is more than just a gaming website. It's a community built around passion, honesty, and the love of gaming.
+        My mission is simple: to help gamers discover great games and give every player a voice
+        Remember: Every game has a story, and every player has an opinion.
+        Welcome to CriticGame. Let's play, review, and share our experiences together!
+        <br><br>
+        — John, Founder of CriticGame</p>
       </div>
 
       <div class="owner-photo">
@@ -45,9 +52,18 @@
     </section>
 
     <section class="manager">
-      <div class="owner-text">
-        <p class="owner-name">Manager name</p>
-        <p class="owner-details">Write the details about the owner here. Who he is, why he made this site, and what he loves to play.</p>
+      <div class="manager-text">
+        <p class="manager-name">Manager Caroline</p>
+        <My class="manager-details" >   
+        My name is Caroline, and I am the founder of CriticGame.
+        I was born on September 22, 2000, in London, England. Since childhood, I have always been curious, creative, and passionate about technology. 
+        I loved spending time on computers, exploring virtual worlds, and discovering new video games.
+        Today, CriticGame represents everything I believe in: creativity, honesty, community, and the power of gaming.
+        Gaming is not just about playing. It's about experiencing, connecting, and creating memories.
+        Welcome to CriticGame!
+        <br><br>
+        — Caroline, Founder of CriticGame
+      </p>
       </div>
 
       <div class="manager-photo">
@@ -56,9 +72,14 @@
     </section>
 
     <section class="director">
-      <div class="owner-text">
-        <p class="owner-name">Director name</p>
-        <p class="owner-details">Write the details about the owner here. Who he is, why he made this site, and what he loves to play.</p>
+      <div class="director-text">
+        <p class="director-name">Director James</p>
+        <p class="director-details">Hello! My name is James, and I am the founder of CriticGame.
+        I was born on June 8, 1997, in Manchester, England. Growing up, I was always interested in technology, computers, and video games. 
+        I spent most of my free time exploring different gaming worlds, competing with friends, and discovering new adventures.
+        In 2020, I came up with an idea to create a platform where gamers could share their experiences, discuss their favorite games, 
+        and read honest reviews before choosing what to play.That's how CriticGame was born.
+        </p>
       </div>
 
       <div class="director-photo">
@@ -67,13 +88,14 @@
     </section>
 
 
-    <section class="collage">
+    <!-- <section class="collage">
       <img class="pic1" src="../photo gameplay/3007365.jpg" alt="Fantasy World">
       <img class="pic2" src="../photo gameplay/d9dd40ea-0dcf-4f28-a597-feb8e7be49d8.jpg" alt="Playing as a duo">
       <img class="pic3" src="../photo gameplay/a5ae5c03dd0286c405c0611f63e3d5d1.jpg" alt="Lego World">
-    </section>
+    </section> -->
 
   </main>
+
 
 
   <footer class="site-footer footer-full">
@@ -172,20 +194,21 @@
 
       <div class="footer-col">
         <h3>Quick links</h3>
-        <ul>
-          <li><a href="about.html">About</a></li>
-          <li><a href="../index.html#Community">Community</a></li>
-          <li><a href="../index.html#Blog">Blog</a></li>
-          <li><a href="../index.html#Contact">Contact</a></li>
-        </ul>
+      <ul>
+        <li><a href="../index.html">Game Gallery</a></li>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="../community/community.html">Community</a></li>
+        <li><a href="../contact/contact.html">Contact</a></li>
+        <li><a href="../account/signup.html" class="open-button">Sign In</a></li>
+      </ul>
       </div>
 
       <div class="footer-col">
         <h3>Games</h3>
         <ul>
-          <li><a href="../index.html">Lego World</a></li>
-          <li><a href="../index.html">Aerial World</a></li>
-          <li><a href="../index.html">World of Tanks</a></li>
+          <li><a href="#game3">Lego World</a></li>
+          <li><a href="#game7">Aerial World</a></li>
+          <li><a href="#game9">World of Tanks</a></li>
         </ul>
       </div>
 
@@ -197,19 +220,21 @@
           <div class="news-row">
             <div class="news-field">
               <label for="news-first">First name *</label>
-              <input type="text" id="news-first" name="first-name" autocomplete="given-name" required>
+              <input type="text" id="news-first" name="first-name" placeholder="first name" minlength="2" maxlength="22" pattern="[A-Za-z]+" autocomplete="given-name" required>
             </div>
 
             <div class="news-field">
               <label for="news-last">Last name *</label>
-              <input type="text" id="news-last" name="last-name" autocomplete="family-name" required>
+              <input type="text" id="news-last" name="first-name" placeholder="first name" minlength="2" maxlength="22" pattern="[A-Za-z]+" autocomplete="given-name" required>
             </div>
           </div>
 
           <div class="news-field">
             <label for="news-email">Email *</label>
-            <input type="email" id="news-email" name="email" autocomplete="email" required>
+            <input type="email" id="news-email" name="email" placeholder="Email" autocomplete="email" 
+            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" title="Enter a valid email address, e.g. example@gmail.com" required>
           </div>
+
 
           <label class="news-check">
             <input type="checkbox" required>

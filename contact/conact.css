@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ---------- CONTACT PAGE ---------- */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.contact {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.contact .back-link {
+  display: inline-block;
+  margin: 24px 0 8px;
+}
+
+.contact-intro {
+  max-width: 600px;
+  margin: 8px auto 28px;
+  text-align: center;
+  font-size: 18px;
+  color: white;
+}
+
+/* four cards: two columns, two rows */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.contact-card {
+  padding: 24px;
+  background: rgba(27, 27, 27, 0.92);
+  color: white;
+  border: 1px solid #2a2a2a;
+  border-top: 6px solid #ff6a00;      /* orange line on top, like your other boxes */
+  border-radius: 16px;
+}
+
+.contact-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.contact-text {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #ccc;
+}
+
+.contact-line {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff8a1f;
+  overflow-wrap: anywhere;            /* a long email breaks into two lines instead of leaving the card */
+}
+
+.contact-line a {
+  color: #ff8a1f;
+}
+
+.contact-line a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ----- phones ----- */
+
+@media (max-width: 700px) {
+  .contact-grid {
+    grid-template-columns: 1fr;       /* one card under another */
+  }
+}

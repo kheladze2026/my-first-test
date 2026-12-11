@@ -1,3 +1,4 @@
+
 * {
   margin: 0;
   padding: 0;
@@ -5,11 +6,15 @@
   font-family: Arial, sans-serif;
 }
 
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 
 
 /* ---------- ABOUT PAGE ---------- */
 
-/* the big title: your main CSS already gives it the fire effect */
 body > h1 {
   font-size: 3rem;
   text-transform: uppercase;
@@ -21,23 +26,24 @@ body > h1 {
   padding: 0 16px 48px;
 }
 
-/* ----- owner and director: text on the left, photo on the right ----- */
+
+/* ----- OWNER AND DIRECTOR ----- */
 
 .owner,
 .director {
   display: grid;
-  grid-template-columns: 1fr 260px;   /* text | photo */
+  grid-template-columns: 1fr 260px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .owner {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);   /* only the first section has a top line */
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .owner-text,
 .director-text {
   padding: 32px 32px 32px 0;
-  border-right: 2px solid #ff6a00;    /* the thin vertical line */
+  border-right: 2px solid #ff6a00;
 }
 
 .owner-name,
@@ -47,10 +53,14 @@ body > h1 {
   margin-bottom: 16px;
 }
 
+
+/* ----- SAME TEXT STYLE FOR ALL THREE ----- */
+
 .owner-details,
-.director-details {
+.director-details,
+.manager-details {
   color: white;
-  font-size: 22px;
+  font-size: 18px;
   line-height: 1.6;
 }
 
@@ -63,28 +73,37 @@ body > h1 {
 .director-photo img {
   display: block;
   width: 100%;
+  height: 220px;
+  object-fit: cover;
   border-radius: 8px;
 }
-/* ----- manager: reverse, photo on the left, text on the right ----- */
+
+
+/* ----- MANAGER: PHOTO LEFT, TEXT RIGHT ----- */
 
 .manager {
   display: grid;
-  grid-template-columns: 260px 1fr;   /* photo | text */
+  grid-template-columns: 260px 1fr;
   border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .manager-photo {
-  order: -1;                          /* moves the photo to the first column */
+  grid-column: 1;
+  grid-row: 1;
   padding: 32px 32px 32px 0;
 }
 
 .manager-photo img {
   display: block;
   width: 100%;
+  height: 220px;
+  object-fit: cover;
   border-radius: 8px;
 }
 
 .manager-text {
+  grid-column: 2;
+  grid-row: 1;
   padding: 32px 0 32px 32px;
   border-left: 2px solid #ff6a00;
 }
@@ -95,13 +114,8 @@ body > h1 {
   margin-bottom: 16px;
 }
 
-.manager-details {
-  color: white;
-  font-size: 22px;
-  line-height: 1.6;
-}
 
-/* ----- three overlapping photos ----- */
+/* ----- THREE OVERLAPPING PHOTOS ----- */
 
 .collage {
   position: relative;
@@ -116,49 +130,95 @@ body > h1 {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 
-.pic1 { left: 0;   top: 40px;  width: 55%; height: 260px; }
-.pic2 { left: 38%; top: 210px; width: 28%; height: 180px; z-index: 2; }
-.pic3 { right: 0;  top: 0;     width: 50%; height: 300px; }
+.pic1 {
+  left: 0;
+  top: 40px;
+  width: 55%;
+  height: 260px;
+}
 
-/* ----- phones ----- */
+.pic2 {
+  left: 38%;
+  top: 210px;
+  width: 28%;
+  height: 180px;
+  z-index: 2;
+}
+
+.pic3 {
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 300px;
+}
+
+
+/* ----- TABLETS ----- */
+
+@media (max-width: 900px) {
+
+  .owner,
+  .director {
+    grid-template-columns: 1fr 220px;
+  }
+
+  .manager {
+    grid-template-columns: 220px 1fr;
+  }
+
+}
+
+
+/* ----- PHONES ----- */
 
 @media (max-width: 700px) {
+
   body > h1 {
     font-size: 2rem;
   }
 
-   .owner,
+  .owner,
   .director,
   .manager {
-    grid-template-columns: 1fr;       /* one column: text, then photo */
+    grid-template-columns: 1fr;
   }
 
   .owner-text,
   .director-text {
-    padding-right: 0;
+    padding: 24px 0;
     border-right: none;
     border-bottom: 2px solid #ff6a00;
   }
 
   .owner-photo,
   .director-photo {
-    padding-left: 0;
+    padding: 24px 0;
   }
 
   .manager-photo {
-    order: 0;                         /* back to normal: text first, then photo */
-    padding-right: 0;
+    grid-column: 1;
+    grid-row: 2;
+    padding: 24px 0;
   }
 
   .manager-text {
-    padding-left: 0;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 24px 0;
     border-left: none;
     border-bottom: 2px solid #ff6a00;
+  }
+
+  .owner-photo img,
+  .director-photo img,
+  .manager-photo img {
+    height: 220px;
   }
 
   .collage {
     height: auto;
     display: grid;
+    grid-template-columns: 1fr;
     gap: 16px;
   }
 
@@ -167,4 +227,5 @@ body > h1 {
     width: 100%;
     height: 220px;
   }
+
 }

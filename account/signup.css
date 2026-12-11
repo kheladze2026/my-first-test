@@ -7,6 +7,12 @@
 
 /* ---------- PAGE ---------- */
 
+header{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
 body {
   min-height: 100vh;
   padding-bottom: 40px;
@@ -578,4 +584,22 @@ a:focus-visible {
   .links ul {
     flex-direction: column;  /* links one under another */
   }
+}
+
+
+/* ---------- FORM VALIDATION ---------- */
+
+.field input:required:valid,
+.field select:required:valid {
+  border-color: #2e9d58;
+}
+
+.field input:required:invalid:not(:placeholder-shown) {
+  border-color: #e04444;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: #ff6a00;
 }

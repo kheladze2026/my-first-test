@@ -40,7 +40,7 @@ header{
 
 .contact-card {
   padding: 24px;
-  background: rgba(27, 27, 27, 0.92);
+  background: rgba(27, 27, 27, 0.5);
   color: white;
   border: 1px solid #2a2a2a;
   border-top: 6px solid #ff6a00;      /* orange line on top, like your other boxes */

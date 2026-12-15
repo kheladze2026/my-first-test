@@ -1,0 +1,165 @@
+.blog-intro {
+  max-width: 700px;
+  margin: 0 auto 28px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 18px;
+  color: white;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  grid-template-areas: "main aside";
+  gap: 30px;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.page main  { grid-area: main; }
+.page aside { grid-area: aside; }
+
+article,
+.page aside {
+  background: rgb(255, 255, 255, 0.7);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+article {
+  margin-bottom: 24px;
+  transition: transform 0.3s;
+}
+
+article:last-child { margin-bottom: 0; }
+
+@media (hover: hover) {
+  article:hover { transform: translateY(-5px); }
+}
+
+article h2 { margin-bottom: 4px; }
+
+.date {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #000000;
+}
+
+.page aside h3 { margin: 10px 0 6px; }
+.page aside ul { padding-left: 20px; }
+
+.page aside a {
+  color: #049440;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "aside";
+  }
+}
+
+@property --days {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 7;
+}
+
+.deadline {
+  max-width: 620px;
+  margin: 40px auto;
+  padding: 32px 16px 28px;
+  background: #00000000;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+.deadline-title {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 70px;
+}
+
+.deadline-track {
+  position: relative;
+  height: 24px;
+  margin: 0 40px;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.deadline-fill {
+  width: 0;
+  height: 100%;
+  background: #e0141e;
+  border-radius: 12px;
+  animation: deadline-fill 14s linear forwards;
+}
+
+.deadline-reaper,
+.deadline-worker {
+  position: absolute;
+  bottom: 100%;
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.deadline-reaper {
+  left: 0;
+  transform: translateX(-50%);
+  animation: deadline-chase 14s linear forwards;
+}
+
+.deadline-worker {
+  right: 0;
+}
+
+.deadline-text {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: linear-gradient(90deg, #e0141e 50%, #fff 50%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: deadline-paint 14s linear forwards;
+}
+
+.deadline-days {
+  font-style: normal;
+  counter-reset: d var(--days);
+  animation: deadline-count 14s linear forwards;
+}
+
+.deadline-days::before {
+  content: counter(d);
+}
+
+@keyframes deadline-fill  { 
+  to { width: 100%; } 
+}
+@keyframes deadline-chase { 
+  to { left: calc(100% - 80px); } 
+}
+@keyframes deadline-paint { 
+  to { background-position: 0 0; } 
+}
+@keyframes deadline-count { 
+  from { --days: 7; } to { --days: 1; } 
+}
+
+@media (max-width: 700px) {
+  .deadline-title { font-size: 1.4rem; margin-bottom: 56px; }
+  .deadline-track { margin: 0 24px; }
+  .deadline-reaper, .deadline-worker { font-size: 2.2rem; }
+}
